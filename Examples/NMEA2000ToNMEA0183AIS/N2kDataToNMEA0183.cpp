@@ -266,9 +266,9 @@ void tN2kDataToNMEA0183::HandleAISClassAMessage5(const tN2kMsg &N2kMsg) {
   uint32_t _UserID;  // MMSI
   uint32_t _IMONumber;
   char _Callsign[8];
-  size_t _CallsignBufSize;
+  size_t _CallsignBufSize = 8;
   char _Name[21];
-  size_t _NameBufSize;
+  size_t _NameBufSize = 21;
   uint8_t _VesselType;
   double _Length;
   double _Beam;
@@ -278,7 +278,7 @@ void tN2kDataToNMEA0183::HandleAISClassAMessage5(const tN2kMsg &N2kMsg) {
   double _ETAtime;
   double _Draught;
   char _Destination[21];
-  size_t _DestinationBufSize;
+  size_t _DestinationBufSize = 21;
   tN2kAISVersion _AISversion;
   tN2kGNSStype _GNSStype;
   tN2kAISTransceiverInformation _AISinfo;
@@ -370,9 +370,10 @@ void tN2kDataToNMEA0183::HandleAISClassBMessage18(const tN2kMsg &N2kMsg) {
   bool _Display, _DSC, _Band, _Msg22, _State;
   tN2kAISMode _Mode;
   tN2kAISTransceiverInformation _AISTransceiverInformation;
+  u_int8_t _SID;
 
-  if ( ParseN2kPGN129039(N2kMsg, _MessageID, _Repeat, _UserID, _Latitude, _Longitude, _Accuracy, _RAIM,
-                     _Seconds, _COG, _SOG, _AISTransceiverInformation, _Heading, _Unit, _Display, _DSC, _Band, _Msg22, _Mode, _State) ) {
+  if ( ParseN2kAISClassBPosition(N2kMsg, _MessageID, _Repeat, _UserID, _Latitude, _Longitude, _Accuracy, _RAIM,
+                     _Seconds, _COG, _SOG, _AISTransceiverInformation, _Heading, _Unit, _Display, _DSC, _Band, _Msg22, _Mode, _State, _SID) ) {
 
     tNMEA0183AISMsg NMEA0183AISMsg;
 
@@ -407,9 +408,9 @@ void tN2kDataToNMEA0183::HandleAISClassBMessage24A(const tN2kMsg &N2kMsg) {
   tN2kAISRepeat _Repeat;
   uint32_t _UserID;  // MMSI
   char _Name[21];
-  size_t _NameBufSize;
+  size_t _NameBufSize = 21;
 
-  if ( ParseN2kPGN129809 (N2kMsg, _MessageID, _Repeat, _UserID, _Name, _NameBufSize) ) {
+  if ( ParseN2kAISClassBStaticPartA (N2kMsg, _MessageID, _Repeat, _UserID, _Name, _NameBufSize) ) {
 
     tNMEA0183AISMsg NMEA0183AISMsg;
     if ( SetAISClassBMessage24PartA(NMEA0183AISMsg, _MessageID, _Repeat, _UserID, _Name) ) {}
@@ -425,16 +426,16 @@ void tN2kDataToNMEA0183::HandleAISClassBMessage24B(const tN2kMsg &N2kMsg) {
   tN2kAISRepeat _Repeat;
   uint32_t _UserID, _MothershipID;  // MMSI
   char _Vendor[4];
-  size_t _VendorBufSize;
+  size_t _VendorBufSize = 4;
   char _Callsign[8];
-  size_t _CallsignBufSize;
+  size_t _CallsignBufSize = 8;
   uint8_t _VesselType;
   double _Length;
   double _Beam;
   double _PosRefStbd;
   double _PosRefBow;
 
-  if ( ParseN2kPGN129810(N2kMsg, _MessageID, _Repeat, _UserID,
+  if ( ParseN2kAISClassBStaticPartB(N2kMsg, _MessageID, _Repeat, _UserID,
                         _VesselType, _Vendor, _VendorBufSize, _Callsign, _CallsignBufSize, _Length, _Beam,
                         _PosRefStbd, _PosRefBow, _MothershipID) ) {
 
